@@ -408,4 +408,38 @@
     align-items: center;
     justify-content: center;
   }
+
+  &--children {
+    padding-right: 20px;
+    .navbar-mb {
+        .navbar-item {
+            &:first-child::before {
+                content: none;
+            }
+            &::before {
+                content: "❯";
+                color: #b80000;
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                right: -18px;
+                font-size: 15px;
+            }
+
+            &:nth-child(2) {
+                margin-right: 30px;
+            }
+
+            &:nth-child(n+3) {
+                &::before {
+                    content: none;
+                }
+
+                font-size: 14px;
+                color: #555;
+                text-transform: capitalize;
+            }
+        }
+    }
+  }
 }
